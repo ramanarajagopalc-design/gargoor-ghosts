@@ -1,0 +1,6 @@
+[
+{"capability":"code","source":"archive","outcome":"migrate","status":"verified","next_action":null},
+{"capability":"schema/records","source":"localStorage only","outcome":"keep on-device","status":"accepted","next_action":null},
+{"capability":"auth","source":"demo sign-in, no real accounts","outcome":"keep demo","status":"accepted","next_action":null},
+{"capability":"AI (Ghost Guide, photo checks)","source":"Lovable AI Gateway","outcome":"preserve","status":"implemented","next_action":null}
+]

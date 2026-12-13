@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdoptRouteImport } from './routes/adopt'
+import { Route as AmnestyRouteImport } from './routes/amnesty'
+import { Route as ChallengesRouteImport } from './routes/challenges'
+import { Route as DiscountsRouteImport } from './routes/discounts'
+import { Route as MapRouteImport } from './routes/map'
+import { Route as ProfileRouteImport } from './routes/profile'
+import { Route as SponsorRouteImport } from './routes/sponsor'
+import { Route as StoriesRouteImport } from './routes/stories'
+import { Route as VolunteerRouteImport } from './routes/volunteer'
+import { Route as WhatsappRouteImport } from './routes/whatsapp'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdoptRoute = AdoptRouteImport.update({
+  id: '/adopt',
+  path: '/adopt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AmnestyRoute = AmnestyRouteImport.update({
+  id: '/amnesty',
+  path: '/amnesty',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ChallengesRoute = ChallengesRouteImport.update({
+  id: '/challenges',
+  path: '/challenges',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DiscountsRoute = DiscountsRouteImport.update({
+  id: '/discounts',
+  path: '/discounts',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MapRoute = MapRouteImport.update({
+  id: '/map',
+  path: '/map',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProfileRoute = ProfileRouteImport.update({
+  id: '/profile',
+  path: '/profile',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const SponsorRoute = SponsorRouteImport.update({
+  id: '/sponsor',
+  path: '/sponsor',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const StoriesRoute = StoriesRouteImport.update({
+  id: '/stories',
+  path: '/stories',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const VolunteerRoute = VolunteerRouteImport.update({
+  id: '/volunteer',
+  path: '/volunteer',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const WhatsappRoute = WhatsappRouteImport.update({
+  id: '/whatsapp',
+  path: '/whatsapp',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/adopt': typeof AdoptRoute
+  '/amnesty': typeof AmnestyRoute
+  '/challenges': typeof ChallengesRoute
+  '/discounts': typeof DiscountsRoute
+  '/map': typeof MapRoute
+  '/profile': typeof ProfileRoute
+  '/sponsor': typeof SponsorRoute
+  '/stories': typeof StoriesRoute
+  '/volunteer': typeof VolunteerRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/adopt': typeof AdoptRoute
+  '/amnesty': typeof AmnestyRoute
+  '/challenges': typeof ChallengesRoute
+  '/discounts': typeof DiscountsRoute
+  '/map': typeof MapRoute
+  '/profile': typeof ProfileRoute
+  '/sponsor': typeof SponsorRoute
+  '/stories': typeof StoriesRoute
+  '/volunteer': typeof VolunteerRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/adopt': typeof AdoptRoute
+  '/amnesty': typeof AmnestyRoute
+  '/challenges': typeof ChallengesRoute
+  '/discounts': typeof DiscountsRoute
+  '/map': typeof MapRoute
+  '/profile': typeof ProfileRoute
+  '/sponsor': typeof SponsorRoute
+  '/stories': typeof StoriesRoute
+  '/volunteer': typeof VolunteerRoute
+  '/whatsapp': typeof WhatsappRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/adopt'
+    | '/amnesty'
+    | '/challenges'
+    | '/discounts'
+    | '/map'
+    | '/profile'
+    | '/sponsor'
+    | '/stories'
+    | '/volunteer'
+    | '/whatsapp'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/adopt'
+    | '/amnesty'
+    | '/challenges'
+    | '/discounts'
+    | '/map'
+    | '/profile'
+    | '/sponsor'
+    | '/stories'
+    | '/volunteer'
+    | '/whatsapp'
+  id:
+    | '__root__'
+    | '/'
+    | '/adopt'
+    | '/amnesty'
+    | '/challenges'
+    | '/discounts'
+    | '/map'
+    | '/profile'
+    | '/sponsor'
+    | '/stories'
+    | '/volunteer'
+    | '/whatsapp'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdoptRoute: typeof AdoptRoute
+  AmnestyRoute: typeof AmnestyRoute
+  ChallengesRoute: typeof ChallengesRoute
+  DiscountsRoute: typeof DiscountsRoute
+  MapRoute: typeof MapRoute
+  ProfileRoute: typeof ProfileRoute
+  SponsorRoute: typeof SponsorRoute
+  StoriesRoute: typeof StoriesRoute
+  VolunteerRoute: typeof VolunteerRoute
+  WhatsappRoute: typeof WhatsappRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/adopt': {
+      id: '/adopt'
+      path: '/adopt'
+      fullPath: '/adopt'
+      preLoaderRoute: typeof AdoptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/amnesty': {
+      id: '/amnesty'
+      path: '/amnesty'
+      fullPath: '/amnesty'
+      preLoaderRoute: typeof AmnestyRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/challenges': {
+      id: '/challenges'
+      path: '/challenges'
+      fullPath: '/challenges'
+      preLoaderRoute: typeof ChallengesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/discounts': {
+      id: '/discounts'
+      path: '/discounts'
+      fullPath: '/discounts'
+      preLoaderRoute: typeof DiscountsRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/map': {
+      id: '/map'
+      path: '/map'
+      fullPath: '/map'
+      preLoaderRoute: typeof MapRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/profile': {
+      id: '/profile'
+      path: '/profile'
+      fullPath: '/profile'
+      preLoaderRoute: typeof ProfileRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/sponsor': {
+      id: '/sponsor'
+      path: '/sponsor'
+      fullPath: '/sponsor'
+      preLoaderRoute: typeof SponsorRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/stories': {
+      id: '/stories'
+      path: '/stories'
+      fullPath: '/stories'
+      preLoaderRoute: typeof StoriesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/volunteer': {
+      id: '/volunteer'
+      path: '/volunteer'
+      fullPath: '/volunteer'
+      preLoaderRoute: typeof VolunteerRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/whatsapp': {
+      id: '/whatsapp'
+      path: '/whatsapp'
+      fullPath: '/whatsapp'
+      preLoaderRoute: typeof WhatsappRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdoptRoute: AdoptRoute,
+  AmnestyRoute: AmnestyRoute,
+  ChallengesRoute: ChallengesRoute,
+  DiscountsRoute: DiscountsRoute,
+  MapRoute: MapRoute,
+  ProfileRoute: ProfileRoute,
+  SponsorRoute: SponsorRoute,
+  StoriesRoute: StoriesRoute,
+  VolunteerRoute: VolunteerRoute,
+  WhatsappRoute: WhatsappRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
