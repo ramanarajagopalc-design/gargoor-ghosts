@@ -100,11 +100,13 @@ export function AppShell({ children }: { children: ReactNode }) {
 
         <main className="flex-1 pb-28">{children}</main>
 
-        <div className="pointer-events-none fixed inset-x-0 bottom-[5.75rem] z-30 mx-auto flex w-full max-w-md justify-end pr-4">
-          <button type="button" onClick={() => setSheet({ kind: "guide" })} aria-label="Open Ghost Guide chat" className="pointer-events-auto grid size-14 place-items-center rounded-full bg-sand text-sand-foreground shadow-lg ring-4 ring-background">
-            <MessageCircle className="size-6" />
-          </button>
-        </div>
+        {path !== "/whatsapp" ? (
+          <div className="pointer-events-none fixed inset-x-0 bottom-[5.75rem] z-30 mx-auto flex w-full max-w-md justify-end pr-4">
+            <button type="button" onClick={() => setSheet({ kind: "guide" })} aria-label="Open Ghost Guide chat" className="pointer-events-auto grid size-14 place-items-center rounded-full bg-sand text-sand-foreground shadow-lg ring-4 ring-background">
+              <MessageCircle className="size-6" />
+            </button>
+          </div>
+        ) : null}
 
         <nav aria-label="Main" className="fixed inset-x-0 bottom-0 z-40 mx-auto grid w-full max-w-md grid-cols-5 items-end border-t bg-card/95 px-2 pt-1 pb-safe backdrop-blur-md">
           {TABS.slice(0, 2).map(tab)}

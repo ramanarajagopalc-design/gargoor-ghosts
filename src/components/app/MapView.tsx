@@ -1,7 +1,6 @@
 // Browser-only (Leaflet). Load through MapLazy, never import this file statically from a route.
 import L from "leaflet";
-import "./leaflet-global";
-import "leaflet.heat";
+import { HeatLayer } from "leaflet.heat";
 import "leaflet/dist/leaflet.css";
 import { useEffect, useRef } from "react";
 import { fuzz, zoneStats } from "@/lib/game";
@@ -24,8 +23,6 @@ export interface MapViewProps {
   highlight?: string | null;
   className?: string;
 }
-
-type HeatFactory = (pts: [number, number, number][], opts: Record<string, unknown>) => L.Layer;
 
 const STATUS_COLOR: Record<Trap["status"], string> = {
   Detected: "var(--coral)",
@@ -90,14 +87,15 @@ export default function MapView(p: MapViewProps) {
         const [la, ln] = pos(t);
         return [la, ln, t.status === "Detected" ? 1 : t.status === "Hauled" ? 0.75 : 0.3];
       });
-      const heat = (L as unknown as { heatLayer: HeatFactory }).heatLayer(pts, {
+      const heat = new HeatLayer(pts, {
         radius: interactive ? 42 : 30,
         blur: interactive ? 26 : 20,
         max: 1.6,
         minOpacity: 0.5,
         gradient: { 0.25: "#3fae6a", 0.5: "#f4d03f", 0.75: "#f28c28", 1: "#e03a2f" },
       });
-      g.addLayer(heat);
+      // leaflet.heat supports Leaflet 1 and 2 at runtime, but its published types use Leaflet 2's Layer generics.
+      g.addLayer(heat as unknown as L.Layer);
       if (interactive) {
         for (const z of zoneStats(p.traps)) {
           L.marker([z.lat, z.lng], {
