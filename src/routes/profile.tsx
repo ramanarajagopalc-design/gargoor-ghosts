@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Award, BadgePercent, BookOpen, Building2, Check, ChevronRight, Gift, HandHeart, HeartHandshake, Lock, LogOut, Mail, MessageCircle, Phone, Recycle, ShieldCheck, Trash2, UserPlus } from "lucide-react";
+import { Award, BadgePercent, BookOpen, Bot, Building2, Check, ChevronRight, Gift, HandHeart, HeartHandshake, Lock, LogOut, Mail, MessageCircle, Phone, Recycle, ShieldCheck, Trash2, UserPlus } from "lucide-react";
 import { useState } from "react";
 import { toast } from "sonner";
 import { BottomSheet } from "@/components/app/BottomSheet";
@@ -76,6 +76,7 @@ function ProfilePage() {
   }
 
   const links = [
+    { to: "/ai-settings", label: "AI model & API key", text: s.ai.provider === "builtin" ? "Built-in AI (default)" : `Custom AI: ${s.ai.model}`, icon: Bot, show: true },
     { to: "/volunteer", label: "Volunteering", text: `${st.hours} hours logged`, icon: HandHeart, show: true },
     { to: "/stories", label: "Community Stories", text: "Before and after photos", icon: BookOpen, show: true },
     { to: "/whatsapp", label: "WhatsApp Bot Preview", text: "See how reporting by chat works", icon: MessageCircle, show: true },

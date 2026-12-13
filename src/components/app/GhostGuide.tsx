@@ -3,6 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Phone, Plus, Send, Trash2 } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import ReactMarkdown from "react-markdown";
+import { resolveAiConfig } from "@/lib/ai-config";
 import { guideReply } from "@/lib/ai.functions";
 import { available, dailyChallenges, myRank, userStats, weather, zoneStats } from "@/lib/game";
 import { EAD_HOTLINE, GUIDE_FAQ } from "@/lib/seed";
@@ -86,18 +87,21 @@ export function GhostGuide() {
     push({ role: "user", text: msg, actions: [] });
     setBusy(true);
     let reply: { text: string; actions: string[] } | null = null;
-    if (navigator.onLine) {
+    const config = resolveAiConfig(s.ai);
+    if (navigator.onLine && config) {
       try {
-        const r = await ask({ data: { history: history.slice(-12).map((m) => ({ role: m.role, text: m.text.slice(0, 2000) })), context: context(s) } });
+        const r = await ask({ data: { history: history.slice(-12).map((m) => ({ role: m.role, text: m.text.slice(0, 2000) })), context: context(s), config } });
         if (r.ok) reply = parse(r.data);
       } catch {
         reply = null;
       }
     }
     reply ??= localAnswer(msg) ?? {
-      text: navigator.onLine
-        ? "I couldn't reach my full brain just now, so I can only answer the basics: reporting traps, points, prizes, wildlife, weigh-ins and volunteering. Try again in a moment."
-        : "You're offline, so I can only answer the basics right now: reporting traps, points, prizes, wildlife and weigh-ins.",
+      text: !navigator.onLine
+        ? "You're offline, so I can only answer the basics right now: reporting traps, points, prizes, wildlife and weigh-ins."
+        : !config
+          ? "Your custom AI key needs to be entered again in Profile → AI model & API key. Until then, I can answer the basics here."
+          : "I couldn't reach my full brain just now, so I can only answer the basics: reporting traps, points, prizes, wildlife, weigh-ins and volunteering. Try again in a moment.",
       actions: [],
     };
     push({ role: "assistant", text: reply.text, actions: reply.actions });

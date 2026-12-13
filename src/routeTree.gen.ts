@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as AdoptRouteImport } from './routes/adopt'
+import { Route as AiSettingsRouteImport } from './routes/ai-settings'
 import { Route as AmnestyRouteImport } from './routes/amnesty'
 import { Route as ChallengesRouteImport } from './routes/challenges'
 import { Route as DiscountsRouteImport } from './routes/discounts'
@@ -29,6 +30,11 @@ const IndexRoute = IndexRouteImport.update({
 const AdoptRoute = AdoptRouteImport.update({
   id: '/adopt',
   path: '/adopt',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AiSettingsRoute = AiSettingsRouteImport.update({
+  id: '/ai-settings',
+  path: '/ai-settings',
   getParentRoute: () => rootRouteImport,
 } as any)
 const AmnestyRoute = AmnestyRouteImport.update({
@@ -80,6 +86,7 @@ const WhatsappRoute = WhatsappRouteImport.update({
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/adopt': typeof AdoptRoute
+  '/ai-settings': typeof AiSettingsRoute
   '/amnesty': typeof AmnestyRoute
   '/challenges': typeof ChallengesRoute
   '/discounts': typeof DiscountsRoute
@@ -93,6 +100,7 @@ export interface FileRoutesByFullPath {
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/adopt': typeof AdoptRoute
+  '/ai-settings': typeof AiSettingsRoute
   '/amnesty': typeof AmnestyRoute
   '/challenges': typeof ChallengesRoute
   '/discounts': typeof DiscountsRoute
@@ -107,6 +115,7 @@ export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
   '/adopt': typeof AdoptRoute
+  '/ai-settings': typeof AiSettingsRoute
   '/amnesty': typeof AmnestyRoute
   '/challenges': typeof ChallengesRoute
   '/discounts': typeof DiscountsRoute
@@ -122,6 +131,7 @@ export interface FileRouteTypes {
   fullPaths:
     | '/'
     | '/adopt'
+    | '/ai-settings'
     | '/amnesty'
     | '/challenges'
     | '/discounts'
@@ -135,6 +145,7 @@ export interface FileRouteTypes {
   to:
     | '/'
     | '/adopt'
+    | '/ai-settings'
     | '/amnesty'
     | '/challenges'
     | '/discounts'
@@ -148,6 +159,7 @@ export interface FileRouteTypes {
     | '__root__'
     | '/'
     | '/adopt'
+    | '/ai-settings'
     | '/amnesty'
     | '/challenges'
     | '/discounts'
@@ -162,6 +174,7 @@ export interface FileRouteTypes {
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   AdoptRoute: typeof AdoptRoute
+  AiSettingsRoute: typeof AiSettingsRoute
   AmnestyRoute: typeof AmnestyRoute
   ChallengesRoute: typeof ChallengesRoute
   DiscountsRoute: typeof DiscountsRoute
@@ -187,6 +200,13 @@ declare module '@tanstack/react-router' {
       path: '/adopt'
       fullPath: '/adopt'
       preLoaderRoute: typeof AdoptRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/ai-settings': {
+      id: '/ai-settings'
+      path: '/ai-settings'
+      fullPath: '/ai-settings'
+      preLoaderRoute: typeof AiSettingsRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/amnesty': {
@@ -258,6 +278,7 @@ declare module '@tanstack/react-router' {
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   AdoptRoute: AdoptRoute,
+  AiSettingsRoute: AiSettingsRoute,
   AmnestyRoute: AmnestyRoute,
   ChallengesRoute: ChallengesRoute,
   DiscountsRoute: DiscountsRoute,

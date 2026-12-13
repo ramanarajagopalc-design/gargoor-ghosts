@@ -1,8 +1,10 @@
 import { useServerFn } from "@tanstack/react-start";
 import { Camera, CheckCircle2, ImagePlus, Loader2, ShieldAlert, ShieldQuestion, Trash2 } from "lucide-react";
 import { useRef, useState } from "react";
+import { resolveAiConfig } from "@/lib/ai-config";
 import { verifyPhoto } from "@/lib/ai.functions";
 import { fileToDataUrl } from "@/lib/image";
+import { getState } from "@/lib/store";
 
 export type Verdict = { state: "ok" | "rejected" | "unchecked"; note: string } | null;
 
@@ -45,9 +47,14 @@ export function PhotoPicker({
       onVerdict({ state: "unchecked", note: "You're offline, so this photo will be checked when you reconnect." });
       return;
     }
+    const config = resolveAiConfig(getState().ai);
+    if (!config) {
+      onVerdict({ state: "unchecked", note: "Your custom AI key needs to be entered again in Profile → AI model & API key. The photo is saved for a manual check." });
+      return;
+    }
     setBusy(true);
     try {
-      const r = await check({ data: { image: data, expected } });
+      const r = await check({ data: { image: data, expected, config } });
       if (!r.ok) onVerdict({ state: "unchecked", note: `${r.error} The photo is saved for a manual check.` });
       else if (r.data.matches && r.data.confidence >= 55) onVerdict({ state: "ok", note: `${r.data.seen} (${r.data.confidence}% sure)` });
       else onVerdict({ state: "rejected", note: `${r.data.reason} We see: ${r.data.seen}.` });

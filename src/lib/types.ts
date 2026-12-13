@@ -1,4 +1,13 @@
 export type Role = "fisher" | "student" | "company" | "public";
+export type CustomAiProvider = "openai" | "anthropic" | "gemini" | "openrouter";
+export type AiProvider = "builtin" | CustomAiProvider;
+export interface AiSettings {
+  provider: AiProvider;
+  model: string;
+}
+export type AiRequestConfig =
+  | { provider: "builtin" }
+  | { provider: CustomAiProvider; model: string; apiKey: string };
 export type TrapStatus = "Detected" | "Hauled" | "Weighed" | "Recycled";
 export type Period = "monthly" | "quarterly" | "yearly";
 export type Species = "dugong" | "turtle" | "dolphin" | "other";
@@ -93,6 +102,7 @@ export interface AppState {
   user: User | null;
   onboarding: "role" | "whatsapp" | "done";
   theme: "light" | "dark";
+  ai: AiSettings;
   points: number;
   spent: number;
   bonus: { quarterly: number; yearly: number };

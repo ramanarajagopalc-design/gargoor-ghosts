@@ -36,7 +36,7 @@ use the editor.
 - Rules that decide points, redeeming, ranks and daily rotation are pure functions in `src/lib/game.ts`, tested in `src/test/game.test.ts`; actions with side effects (toasts, WhatsApp thread) live in `src/lib/actions.ts`. Why: rules stay testable without a browser.
 - Lifetime points (`points`) only go up; redeeming adds to `spent`. Leaderboards read `points`, never the spendable balance. Why: redeeming must not lower rank.
 - Leaflet code lives only in `src/components/app/MapView.tsx` and is loaded through `MapLazy` (ClientOnly + lazy). Why: Leaflet touches `window` at import and breaks SSR.
-- AI calls go through server functions in `src/lib/ai.functions.ts` (helpers in `ai.server.ts`) using `@lovable.dev/ai-gateway` streaming; the client falls back to local answers or "manual review" when the call fails. Why: keys stay on the server and the demo keeps working offline.
+- AI calls go through server functions in `src/lib/ai.functions.ts`. Built-in AI keeps the `@lovable.dev/ai-gateway` streaming path in `ai.server.ts`; optional own-provider calls use `custom-ai.server.ts`, with tab-memory-only keys in `ai-config.ts`. The client falls back to local answers or "manual review" when a call fails. Why: provider credentials stay out of persisted app data and the demo keeps working offline.
 - Seed photos are referenced by key and resolved with `photoSrc()` in `src/lib/photos.ts`; user photos are downscaled data URLs. Why: keeps localStorage small.
 - Screens outside the five tabs use `SubPage` and are linked from Profile. Why: the tab bar stays at five items.
 - Migrated from an uploaded code archive; the app keeps its demo sign-in and on-device data. Why: the source had no database or real accounts.

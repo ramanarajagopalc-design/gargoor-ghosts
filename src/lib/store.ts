@@ -1,6 +1,7 @@
 // Client-side app state, persisted in localStorage. Initialised from AppShell after hydration.
 import { useSyncExternalStore } from "react";
 import { toast } from "sonner";
+import { DEFAULT_AI_SETTINGS, clearCustomApiKey } from "./ai-config";
 import { dayKey, uid } from "./game";
 import { DAY, seedSightings, seedStories, seedTraps, seedWa } from "./seed";
 import type { AppState, Role, User, WaMsg } from "./types";
@@ -16,6 +17,7 @@ function fresh(theme: AppState["theme"] = "light"): AppState {
     user: null,
     onboarding: "role",
     theme,
+    ai: { ...DEFAULT_AI_SETTINGS },
     points: 0,
     spent: 0,
     bonus: { quarterly: 0, yearly: 0 },
@@ -169,5 +171,6 @@ export function updateUser(patch: Partial<User>) {
 }
 
 export function logout() {
+  clearCustomApiKey();
   setState((s) => fresh(s.theme));
 }
