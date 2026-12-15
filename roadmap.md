@@ -1,7 +1,8 @@
-# Custom AI and WhatsApp roadmap
+# Shared backend roadmap
 
-- [x] Add an AI settings screen for an own API key, provider and model without persisting the key.
-- [x] Route photo checks and Ghost Guide through the selected custom provider while preserving built-in AI as the default.
-- [x] Add smart Ghost Guide replies and photo verification to the WhatsApp demo.
-- [x] Add mocked provider tests and check the running app without paid custom-provider calls.
-- [x] Save the finished work to project history.
+- [ ] Database: profiles, shared trap reports and sightings, points ledger, quiz sets, weather, with access rules.
+- [ ] Real sign-in (email, Google, Lovable) with the demo kept on-device only.
+- [ ] Sync layer: load shared data, push actions, live refresh across devices.
+- [ ] Real leaderboard and server-scored daily quiz with 10 rotating sets.
+- [ ] Live weather stored in the database and refreshed every 30 minutes.
+- [ ] Tests, browser checks with a signed-in user, commit.
